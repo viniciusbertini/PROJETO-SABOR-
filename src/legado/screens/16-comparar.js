@@ -1,9 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 16 — Comparação
-   Compara até 3 restaurantes em uma tabela de verdade (<table>),
-   que o leitor de tela lê por linha e coluna.
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/comparar",
   numero: 16,
