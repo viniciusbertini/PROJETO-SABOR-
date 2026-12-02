@@ -10,7 +10,6 @@ const abas = [
 ];
 
 function TabBar({ tela }) {
-  // IN verifica se a propriedade existe; ELSE renderiza a navegação.
   if ("semAbas" in tela && tela.semAbas === true) {
     return null;
   } else {
@@ -22,8 +21,6 @@ function TabBar({ tela }) {
   }
 }
 
-// Adaptador de migração: os templates existentes tornam-se elementos React.
-// Os eventos locais do protótipo são instalados após a montagem da tela.
 function Tela({ tela, params, query }) {
   const raiz = useRef(null);
   const [conteudo] = useState(() => parse(tela.render(params, query)));
