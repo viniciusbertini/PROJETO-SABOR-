@@ -1,19 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Saborê — Dados simulados
-   Responsável: Integrante 1 (Pesquisa)
-   Todos os restaurantes são FICTÍCIOS. Não usar dados reais
-   de pessoas (exigência da A3).
 
-   Campos de cada restaurante:
-   id, nome, culinaria (chave de CULINARIAS), preco (1 a 4 = $ a $$$$),
-   nota (0–5), numAvaliacoes, distanciaKm, tempoAPeMin, endereco,
-   abre / fecha ("HH:MM"), telefone, pagamentos[], comodidades[],
-   acessibilidade {entrada, banheiro, cardapio, vaga, observacao},
-   descricao, foto (caminho em assets/img ou null),
-   cardapio [{secao, itens:[{nome, descricao, preco}]}],
-   avaliacoes [{autor, nota, texto, data}]
-   ========================================================= */
 window.SABORE = window.SABORE || {};
 
 SABORE.CULINARIAS = [
@@ -188,7 +174,6 @@ SABORE.restaurantes = [
   }
 ];
 
-/* ---------- Funções de consulta (use estas nas telas) ---------- */
 SABORE.dados = {
   todos() { return SABORE.restaurantes.slice(); },
 
@@ -196,7 +181,6 @@ SABORE.dados = {
 
   culinaria(chave) { return SABORE.CULINARIAS.find(c => c.chave === chave) || { chave, nome: chave }; },
 
-  /** Está aberto no horário atual? (trata horários que passam da meia-noite) */
   estaAberto(r, agora = new Date()) {
     const min = h => { const [hh, mm] = h.split(":").map(Number); return hh * 60 + mm; };
     const atual = agora.getHours() * 60 + agora.getMinutes();
@@ -204,11 +188,6 @@ SABORE.dados = {
     return fecha > abre ? atual >= abre && atual < fecha : atual >= abre || atual < fecha;
   },
 
-  /**
-   * Busca + filtros + ordenação em um lugar só.
-   * filtros: { texto, culinarias[], precoMax, distanciaMax, notaMin, abertoAgora, acessivel }
-   * ordem: "relevancia" | "nota" | "distancia" | "preco" | "populares"
-   */
   buscar(filtros = {}, ordem = "relevancia") {
     const txt = (filtros.texto || "").trim().toLowerCase();
     let lista = SABORE.restaurantes.filter(r => {
@@ -235,9 +214,6 @@ SABORE.dados = {
   }
 };
 
-/* ---------- Cardápio e avaliações padrão ----------
-   Restaurantes sem cardápio/avaliações próprios usam estes,
-   conforme a culinária. Assim todas as telas têm conteúdo. */
 SABORE.CARDAPIO_PADRAO = {
   japonesa:   [["Entradas", [["Guioza", "Pastel japonês grelhado (6 un.)", 26], ["Sunomono", "Salada de pepino agridoce", 18]]],
                ["Pratos principais", [["Combinado 16 peças", "Sashimis, niguiris e uramakis", 69], ["Temaki salmão", "Salmão, arroz e cebolinha", 29]]],
@@ -285,7 +261,6 @@ Object.assign(SABORE.dados, {
     }));
   },
   avaliacoesDe(r) { return r.avaliacoes && r.avaliacoes.length ? r.avaliacoes : SABORE.AVALIACOES_PADRAO; },
-  /** Quantos filtros estão ativos (para o botão "Filtros (3)") */
   contarFiltros(f = {}) {
     return (f.culinarias ? f.culinarias.length : 0) + (f.precoMax ? 1 : 0) + (f.distanciaMax ? 1 : 0)
       + (f.notaMin ? 1 : 0) + (f.abertoAgora ? 1 : 0) + (f.acessivel ? 1 : 0);
