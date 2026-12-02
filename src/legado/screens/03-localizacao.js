@@ -1,9 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 03 — Localização
-   3 jeitos: usar localização (simulada), escolher região ou digitar.
-   Não pede GPS de verdade, para não expor dados no LAB.
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/localizacao",
   numero: 3,
