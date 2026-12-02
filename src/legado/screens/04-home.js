@@ -1,9 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 04 — Home
-   Fluxo principal: ponto de partida da tarefa do LAB.
-   Responsável: Integrante 4
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/home",
   numero: 4,
