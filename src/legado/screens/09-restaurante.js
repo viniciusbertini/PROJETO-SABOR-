@@ -1,15 +1,9 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Telas 09 a 12 — Restaurante (Detalhes, Acessibilidade,
-   Cardápio, Avaliações)
-   Responsável: Integrante 4 (Acessibilidade: Integrante 3)
-   As 4 telas dividem o mesmo cabeçalho e o botão
-   "Escolher este restaurante", para a decisão estar sempre à mão.
-   ========================================================= */
+
 (function () {
   const ui = () => SABORE.ui;
 
-  /** Monta uma das telas do restaurante com cabeçalho + conteúdo + botão */
+
   function telaRestaurante({ rota, numero, titulo, aba, conteudo, mount }) {
     SABORE.router.tela({
       rota, numero, titulo,
@@ -27,7 +21,7 @@ const SABORE = window.SABORE ||= {};
     <span class="item-acess__marca" aria-hidden="true">${ok ? "✓" : "✕"}</span>
     <span>${texto}: <strong>${ok ? "Sim" : "Não"}</strong></span></li>`;
 
-  /* ---------- Tela 09 — Detalhes do restaurante ---------- */
+
   telaRestaurante({
     rota: "/restaurante/:id", numero: 9, titulo: "Detalhes do restaurante", aba: "",
     conteudo: r => {
@@ -75,7 +69,7 @@ const SABORE = window.SABORE ||= {};
     }
   });
 
-  /* ---------- Tela 11 — Cardápio ---------- */
+
   telaRestaurante({
     rota: "/restaurante/:id/cardapio", numero: 11, titulo: "Cardápio", aba: "/cardapio",
     conteudo: r => {
@@ -101,12 +95,11 @@ const SABORE = window.SABORE ||= {};
     }
   });
 
-  /* ---------- Tela 12 — Avaliações ---------- */
+
   telaRestaurante({
     rota: "/restaurante/:id/avaliacoes", numero: 12, titulo: "Avaliações", aba: "/avaliacoes",
     conteudo: r => {
       const lista = SABORE.dados.avaliacoesDe(r);
-      // distribuição simulada a partir da nota média
       const pesos = [5, 4, 3, 2, 1].map(n => Math.max(2, Math.round(100 - Math.abs(r.nota - n) * 45)));
       const total = pesos.reduce((a, b) => a + b, 0);
       return `
@@ -128,7 +121,7 @@ const SABORE = window.SABORE ||= {};
     }
   });
 
-  /* ---------- Tela 10 — Acessibilidade ---------- */
+
   telaRestaurante({
     rota: "/restaurante/:id/acessibilidade", numero: 10, titulo: "Acessibilidade", aba: "/acessibilidade",
     conteudo: r => {
