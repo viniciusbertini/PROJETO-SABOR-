@@ -1,12 +1,9 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Saborê — Componentes reutilizáveis (devolvem HTML em texto)
-   Use nas telas: SABORE.ui.cardRestaurante(r), SABORE.ui.icone("lupa")...
-   ========================================================= */
+
 window.SABORE = window.SABORE || {};
 
 SABORE.ui = (function () {
-  /* ---------- Ícones (SVG em linha, herdam a cor do texto) ---------- */
+
   const PATHS = {
     casa: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
     lupa: '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
@@ -42,18 +39,12 @@ SABORE.ui = (function () {
       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${PATHS[nome] || ""}</svg>`;
   }
 
-  /* ---------- Formatação em português ---------- */
   const fmtNota = n => n.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const fmtKm = km => km < 1 ? `${Math.round(km * 1000)} m` : `${km.toLocaleString("pt-BR")} km`;
   const fmtReais = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const fmtQtd = q => q >= 1000 ? `${(q / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} mil` : String(q);
-
-  /** Escapa texto digitado pelo usuário antes de colocar no HTML */
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---------- Peças ---------- */
-
-  /** Nota: estrela + número escrito (não depende só do ícone) */
   function nota(r, comQtd = true) {
     return `<span class="nota">${icone("estrela")}
       <span><span class="sr-only">Nota </span>${fmtNota(r.nota)}<span class="sr-only"> de 5</span></span>
@@ -61,7 +52,6 @@ SABORE.ui = (function () {
     </span>`;
   }
 
-  /** Preço: "$$" na tela, frase completa para leitor de tela */
   function preco(valor) {
     const faixa = SABORE.FAIXAS_PRECO.find(f => f.valor === valor);
     return `<span aria-hidden="true">${faixa.rotulo}</span><span class="sr-only">Preço: ${faixa.descricao}</span>`;
@@ -73,7 +63,6 @@ SABORE.ui = (function () {
       : `<span class="status-fechado">Fechado</span>`;
   }
 
-  /** Foto ou placeholder com o nome (até a equipe incluir fotos reais) */
   function foto(r, classe = "card-rest__foto") {
     if (r.foto) return `<img class="${classe}" src="${r.foto}" alt="Prato do restaurante ${esc(r.nome)}">`;
     return `<div class="${classe} foto-placeholder" aria-hidden="true">${esc(SABORE.dados.culinaria(r.culinaria).nome)}</div>`;
@@ -85,7 +74,6 @@ SABORE.ui = (function () {
       aria-label="Favoritar ${esc(r.nome)}">${icone("coracao")}</button>`;
   }
 
-  /** Card usado em Home, Resultados, Favoritos */
   function cardRestaurante(r) {
     return `<article class="card-rest">
       ${foto(r)}
@@ -99,7 +87,6 @@ SABORE.ui = (function () {
     </article>`;
   }
 
-  /** Barra superior com botão Voltar e título (h1 da tela) */
   function topo(titulo, voltarPara = null) {
     const voltar = voltarPara
       ? `<a class="btn-icone" href="${voltarPara}" aria-label="Voltar">${icone("voltar")}</a>`
@@ -111,7 +98,6 @@ SABORE.ui = (function () {
            fmtNota, fmtKm, fmtReais, esc };
 })();
 
-/* ---------- Comportamentos globais (funcionam em qualquer tela) ---------- */
 document.addEventListener("click", function (e) {
   const fav = e.target.closest("[data-favoritar]");
   if (fav) {
@@ -125,16 +111,14 @@ document.addEventListener("click", function (e) {
   }
 });
 
-/* ---------- Peças extras (Parte 2 em diante) ---------- */
 Object.assign(SABORE.ui, {
-  /** Opção de formulário com cara de chip (radio ou checkbox nativo = acessível) */
+
   opcao(tipo, nome, valor, rotulo, marcado) {
     return `<label class="opcao">
       <input type="${tipo}" name="${nome}" value="${valor}" ${marcado ? "checked" : ""}>
       <span>${rotulo}</span></label>`;
   },
 
-  /** Interruptor liga/desliga (checkbox com role="switch") */
   interruptor(id, rotulo, ligado, ajuda = "") {
     return `<label class="interruptor" for="${id}">
       <span class="interruptor__texto">${rotulo}${ajuda ? `<small>${ajuda}</small>` : ""}</span>
@@ -146,7 +130,6 @@ Object.assign(SABORE.ui, {
     return `<div class="vazio"><h2>${titulo}</h2><p>${texto}</p>${acaoHtml}</div>`;
   },
 
-  /** Cabeçalho comum das telas 9 a 12 (restaurante + abas) */
   cabecalhoRestaurante(r, abaAtiva) {
     const ui = SABORE.ui;
     const abas = [
@@ -171,13 +154,11 @@ Object.assign(SABORE.ui, {
       </nav>`;
   },
 
-  /** Botão fixo "Escolher este restaurante" */
   ctaEscolher(r) {
     return `<div class="cta-fixo">
       <a class="btn btn-primario btn-bloco" href="#/restaurante/${r.id}/escolha">Escolher este restaurante</a></div>`;
   },
 
-  /** Restaurante não encontrado (id inválido no endereço) */
   naoEncontrado() {
     return `${SABORE.ui.topo("Restaurante não encontrado", "#/home")}
       <div class="tela">${SABORE.ui.vazio("Não encontramos este restaurante", "Ele pode ter saído do guia.",
