@@ -1,9 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 17 — Confirmação da escolha
-   Responsável: Integrante 5
-   Resume o essencial antes de sair de casa.
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/restaurante/:id/escolha",
   numero: 17,
