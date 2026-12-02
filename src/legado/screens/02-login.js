@@ -1,11 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 02 — Login e cadastro
-   PROTÓTIPO: nada é enviado para servidor e a senha NUNCA é salva.
-   No LAB, peça aos participantes para usar dados de teste
-   (ex.: teste@email.com) — exigência de não expor dados pessoais.
-   Entrar como visitante fica visível para não travar a tarefa.
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/login",
   numero: 2,
@@ -67,7 +61,7 @@ SABORE.router.tela({
       SABORE.router.ir("/localizacao");
     };
 
-    // Mostrar/ocultar senha
+
     const senha = raiz.querySelector("#senha"), ver = raiz.querySelector("#ver-senha");
     ver.addEventListener("click", () => {
       const mostrando = senha.type === "text";
@@ -76,7 +70,6 @@ SABORE.router.tela({
       ver.setAttribute("aria-label", mostrando ? "Mostrar senha" : "Ocultar senha");
     });
 
-    // Validação com mensagem ao lado do campo (não só cor)
     const marcar = (campo, erro, invalido) => {
       campo.setAttribute("aria-invalid", String(invalido));
       raiz.querySelector(erro).hidden = !invalido;
@@ -93,8 +86,7 @@ SABORE.router.tela({
         marcar(senha, "#erro-senha", senha.value.length < 6)
       ];
       const primeiro = raiz.querySelector('[aria-invalid="true"]');
-      // IF: se houver campos inválidos, impede a entrada.
-      // ELSE: senão, permite o acesso simulado ao aplicativo.
+      
       if (erros.some(Boolean)) {
         primeiro.focus();
         SABORE.router.anunciar("Corrija os campos destacados");
