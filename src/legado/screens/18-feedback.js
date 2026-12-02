@@ -1,9 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 18 — Avaliação pós-visita
-   Estrelas feitas com radio buttons (funcionam no teclado
-   com as setas e no leitor de tela).
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/restaurante/:id/feedback",
   numero: 18,
