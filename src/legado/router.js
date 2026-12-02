@@ -1,22 +1,10 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Saborê — Roteador (troca de telas pelo #endereço)
-   Responsável: Integrante 4 (Protótipo)
 
-   Cada tela se registra assim (ver screens/_modelo.js):
-     SABORE.router.tela({
-       rota: "/restaurante/:id",     // :id vira params.id
-       numero: 12, titulo: "Restaurante", aba: "inicio",
-       render(params, query) { return "<html da tela>"; },
-       mount(params, query, raiz) { // opcional: liga eventos }
-     });
-   ========================================================= */
 window.SABORE = window.SABORE || {};
 
 SABORE.router = (function () {
   const telas = [];
 
-  /* As 20 telas do Saborê. Rotas sem tela registrada mostram "Em construção". */
   const PLANEJADAS = [
     { numero: 1,  rota: "/splash",                         titulo: "Abertura" },
     { numero: 2,  rota: "/login",                          titulo: "Login e cadastro" },
@@ -44,7 +32,6 @@ SABORE.router = (function () {
 
   function tela(def) { telas.push(def); }
 
-  /** Compara "/restaurante/3" com "/restaurante/:id" → { id: "3" } */
   function casar(padrao, caminho) {
     const p = padrao.split("/").filter(Boolean), c = caminho.split("/").filter(Boolean);
     if (p.length !== c.length) return null;
@@ -81,7 +68,6 @@ SABORE.router = (function () {
     return { t: telaEmConstrucao({ numero: "?", titulo: "Página não encontrada" }), params: {} };
   }
 
-  /** Mensagem curta lida pelo leitor de tela ("Adicionado aos favoritos") */
   function anunciar(texto) {
     regiaoAviso = document.getElementById("aviso");
     if (!regiaoAviso) return;
@@ -92,9 +78,6 @@ SABORE.router = (function () {
   return { tela, encontrar, lerHash, anunciar, recarregar: () => window.dispatchEvent(new Event("sabore:recarregar")), ir: rota => { location.hash = "#" + rota; } };
 })();
 
-
-
-/** Aplica Texto maior e Alto contraste (tela 20) na página inteira */
 SABORE.aplicarPreferencias = function () {
   const html = document.documentElement;
   html.classList.toggle("texto-maior", !!SABORE.estado.get("textoMaior"));
