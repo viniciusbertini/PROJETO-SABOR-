@@ -1,9 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 14 — Como chegar (FIM da tarefa do LAB)
-   Responsável: Integrante 5
-   Mapa ilustrativo + tempo por meio de transporte + passos em texto.
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/restaurante/:id/rota",
   numero: 14,
