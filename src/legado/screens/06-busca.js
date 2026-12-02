@@ -1,10 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 06 — Pesquisa
-   Responsável: Integrante 1
-   Campo com rótulo visível, sugestões enquanto digita,
-   buscas recentes e atalhos por tipo de comida.
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/busca",
   numero: 6,
