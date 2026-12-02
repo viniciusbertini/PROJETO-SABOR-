@@ -9,7 +9,6 @@ SABORE.router.tela({
   render() {
     const ui = SABORE.ui;
     const lista = SABORE.dados.buscar(SABORE.estado.get("filtros"), "distancia");
-    // posição do pino: ângulo fixo por id, raio proporcional à distância
     const pos = r => {
       const ang = (r.id * 137.5) * Math.PI / 180, raio = Math.min(r.distanciaKm / 3, 1) * 42;
       return { x: 50 + Math.cos(ang) * raio, y: 50 + Math.sin(ang) * raio };
