@@ -1,10 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 07 — Filtros
-   Responsável: Integrante 2
-   Inclui o filtro de ACESSIBILIDADE (que faltava no mockup).
-   O botão mostra quantos resultados vão aparecer antes de aplicar.
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/filtros",
   numero: 7,
