@@ -1,10 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 13 — Mapa
-   Mapa ilustrativo (sem API externa). Os pinos são botões
-   com nome acessível, e há uma lista abaixo como alternativa
-   ao mapa para quem usa leitor de tela.
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/mapa",
   numero: 13,
