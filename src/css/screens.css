@@ -1,12 +1,6 @@
-/* =========================================================
-   Saborê — Estilos das telas e dos formulários
-   Regra: use os tokens de tokens.css; nada de cores soltas.
-   ========================================================= */
-
-/* ---------- Acessibilidade: texto maior (tela 20) ---------- */
 html.texto-maior { font-size: 112.5%; }
 
-/* ---------- Formulários ---------- */
+
 .rotulo { display: block; font-weight: 600; margin: var(--esp-4) 0 var(--esp-2); }
 .campo {
   width: 100%; min-height: 48px; padding: var(--esp-3) var(--esp-4);
@@ -19,7 +13,6 @@ textarea.campo { resize: vertical; }
 .grupo legend { font-weight: 700; font-size: var(--texto-md); margin-bottom: var(--esp-3); padding: 0; }
 .grupo legend small, .rotulo small { font-weight: 400; color: var(--cor-texto-suave); }
 
-/* Opção com cara de chip: o input nativo fica invisível, mas continua focável */
 .opcao { position: relative; display: inline-flex; }
 .opcao input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .opcao span {
@@ -36,7 +29,7 @@ textarea.campo { resize: vertical; }
 .opcao input:checked + span::before { content: "✓"; }
 .opcao input:focus-visible + span { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
 
-/* Linha de opção (ordenação) */
+
 .linha-opcao {
   display: flex; align-items: center; gap: var(--esp-3);
   min-height: 56px; padding: var(--esp-3) 0; border-bottom: 1px solid var(--cor-divisoria); cursor: pointer;
@@ -44,7 +37,6 @@ textarea.campo { resize: vertical; }
 .linha-opcao input { width: 22px; height: 22px; accent-color: var(--cor-primaria); flex: none; }
 .linha-opcao small { display: block; color: var(--cor-texto-suave); font-size: var(--texto-sm); }
 
-/* Interruptor liga/desliga */
 .interruptor {
   display: flex; align-items: center; justify-content: space-between; gap: var(--esp-3);
   min-height: 56px; padding: var(--esp-2) 0; cursor: pointer; position: relative;
@@ -66,7 +58,6 @@ textarea.campo { resize: vertical; }
 .erro { color: var(--cor-erro); font-weight: 600; margin-top: var(--esp-2); }
 .obrigatorio { font-weight: 400; color: var(--cor-texto-suave); font-size: var(--texto-sm); }
 
-/* ---------- Utilidades ---------- */
 .centro { text-align: center; margin-top: var(--esp-4); }
 .link-toque {
   display: inline-flex; align-items: center; min-height: var(--toque-min); padding: 0 var(--esp-2);
@@ -85,7 +76,6 @@ textarea.campo { resize: vertical; }
 .icone--sm { width: 16px; height: 16px; display: inline-block; vertical-align: -2px; }
 .botoes-linha { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-2); }
 
-/* Botão fixo no rodapé da tela (acima da barra de abas) */
 .cta-fixo {
   position: sticky; bottom: calc(var(--altura-tabbar) + var(--esp-2));
   padding: var(--esp-3) var(--esp-4); margin-top: var(--esp-4);
@@ -94,7 +84,6 @@ textarea.campo { resize: vertical; }
 .cta-fixo--duplo { display: grid; grid-template-columns: 1fr 2fr; gap: var(--esp-2); margin: var(--esp-4) calc(-1 * var(--esp-4)) 0; }
 .btn:disabled { opacity: .6; cursor: not-allowed; }
 
-/* Lista de links (buscas recentes, perfil) */
 .lista-links li a {
   display: flex; align-items: center; gap: var(--esp-3); flex-wrap: wrap;
   min-height: 52px; padding: var(--esp-2) 0; border-bottom: 1px solid var(--cor-divisoria);
@@ -102,7 +91,6 @@ textarea.campo { resize: vertical; }
 }
 .lista-links li a .meta { flex-basis: 100%; }
 
-/* ---------- 01 Splash ---------- */
 .splash {
   min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center; padding: var(--esp-6) var(--esp-5);
@@ -116,13 +104,11 @@ textarea.campo { resize: vertical; }
 .splash__frase { font-size: var(--texto-lg); margin-bottom: var(--esp-6); }
 .app:has(.splash) { padding-bottom: 0; }
 
-/* ---------- 02 Boas-vindas ---------- */
 .tela--primeira { padding-top: var(--esp-6); }
 .passos { margin: var(--esp-4) 0 var(--esp-5); }
 .passo { display: flex; gap: var(--esp-3); align-items: flex-start; margin-bottom: var(--esp-4); }
 .passo__titulo { font-size: var(--texto-md); margin: 0; }
 
-/* ---------- 04 Home ---------- */
 .home-cabecalho {
   background: var(--cor-primaria-escura); color: #fff;
   padding: var(--esp-5) var(--esp-4) var(--esp-6);
@@ -146,18 +132,15 @@ textarea.campo { resize: vertical; }
 }
 @media (max-width: 359px) { .categorias { grid-template-columns: repeat(3, 1fr); } }
 
-/* ---------- 05 Busca ---------- */
 .busca-linha { display: flex; gap: var(--esp-2); }
 .busca-linha .campo { flex: 1; min-width: 0; }
 
-/* ---------- 06 Resultados ---------- */
 .barra-acoes { display: flex; gap: var(--esp-2); overflow-x: auto; padding-bottom: var(--esp-1); }
 .barra-acoes .chip { white-space: nowrap; flex: none; }
 .barra-acoes .icone { width: 18px; height: 18px; }
 .filtros-ativos { display: flex; flex-wrap: wrap; gap: var(--esp-2); align-items: center; margin-top: var(--esp-3); }
 .chip--ativo { background: var(--cor-primaria-clara); border-color: var(--cor-primaria); color: var(--cor-primaria-escura); font-weight: 600; }
 
-/* ---------- 09 Mapa ---------- */
 .mapa {
   position: relative; height: 300px; overflow: hidden;
   background:
@@ -176,7 +159,6 @@ textarea.campo { resize: vertical; }
 .mapa__pino .icone { width: 36px; height: 36px; fill: #fff; margin: auto; }
 .mapa__pino[aria-pressed="true"] { color: var(--cor-primaria-escura); transform: scale(1.25); }
 
-/* ---------- 10–14 Restaurante ---------- */
 .rest-capa { position: relative; }
 .rest-capa__foto { width: 100%; height: 200px; font-size: var(--texto-lg); }
 .rest-capa__acoes { position: absolute; top: var(--esp-2); left: var(--esp-2); right: var(--esp-2); display: flex; justify-content: space-between; }
@@ -225,14 +207,12 @@ section[tabindex="-1"]:focus { outline: none; }
 .comentario { padding: var(--esp-4) 0; border-bottom: 1px solid var(--cor-divisoria); }
 .comentario p { margin-bottom: var(--esp-1); }
 
-/* ---------- 16 Comparação ---------- */
 .tabela-rolagem { overflow-x: auto; }
 .tabela-comp { width: 100%; border-collapse: collapse; font-size: var(--texto-sm); }
 .tabela-comp th, .tabela-comp td { padding: var(--esp-3) var(--esp-2); border-bottom: 1px solid var(--cor-divisoria); text-align: left; vertical-align: top; }
 .tabela-comp thead th { font-size: var(--texto-md); }
 .tabela-comp tbody th { color: var(--cor-texto-suave); font-weight: 600; white-space: nowrap; }
 
-/* ---------- 17 Confirmação / 19 Feedback ---------- */
 .confirmacao { text-align: center; padding: var(--esp-5) 0 var(--esp-4); }
 .confirmacao p { margin: 0; color: var(--cor-texto-suave); }
 .confirmacao h2 { font-size: var(--texto-xl); margin-top: var(--esp-1); }
@@ -240,7 +220,6 @@ section[tabindex="-1"]:focus { outline: none; }
   background: var(--cor-sucesso); color: #fff; font-size: 2rem; font-weight: 800; margin-bottom: var(--esp-3); }
 .confirmacao h2:focus { outline: none; }
 
-/* ---------- 18 Como chegar ---------- */
 .rota-mapa { position: relative; background: #dfe8d8; }
 .rota-mapa svg { width: 100%; height: auto; }
 .rota-mapa__origem, .rota-mapa__destino { position: absolute; background: #fff; padding: 2px var(--esp-2); border-radius: var(--raio-pill); font-size: var(--texto-xs); font-weight: 700; }
@@ -249,7 +228,6 @@ section[tabindex="-1"]:focus { outline: none; }
 .passos-rota { padding-left: var(--esp-5); margin-bottom: var(--esp-5); }
 .passos-rota li { margin-bottom: var(--esp-2); }
 
-/* Estrelas do feedback */
 .estrelas { display: flex; gap: var(--esp-1); }
 .estrela { position: relative; display: inline-flex; color: var(--cor-borda); }
 .estrela input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
@@ -260,11 +238,8 @@ section[tabindex="-1"]:focus { outline: none; }
 .estrelas[data-nota="3"] .estrela:nth-child(-n+3),
 .estrelas[data-nota="4"] .estrela:nth-child(-n+4),
 .estrelas[data-nota="5"] .estrela:nth-child(-n+5) { color: var(--cor-estrela); }
-
-/* ---------- 20 Perfil ---------- */
 .zona-lab { border: 2px dashed var(--cor-borda); border-radius: var(--raio-md); padding: var(--esp-4); }
 
-/* ---------- Acessibilidade: alto contraste (tela 20) ---------- */
 html.alto-contraste {
   --cor-texto-suave: #1a1f2b;
   --cor-borda: #1a1f2b;
@@ -273,7 +248,6 @@ html.alto-contraste {
   --cor-fundo: #ffffff;
 }
 
-/* ---------- 02 Login e cadastro ---------- */
 .login-marca { display: flex; flex-direction: column; align-items: center; gap: var(--esp-2); margin-bottom: var(--esp-3); }
 .login-marca__icone { width: 72px; height: 72px; border-radius: 50%; background: var(--cor-primaria-escura); color: #fff;
   display: flex; align-items: center; justify-content: center; }
@@ -285,7 +259,6 @@ html.alto-contraste {
 .divisor { display: flex; align-items: center; gap: var(--esp-3); color: var(--cor-texto-suave); margin: var(--esp-4) 0; }
 .divisor::before, .divisor::after { content: ""; flex: 1; height: 1px; background: var(--cor-divisoria); }
 
-/* ---------- 05 Categorias ---------- */
 .grade-categorias { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-3); }
 .card-categoria {
   display: flex; flex-direction: column; align-items: center; gap: var(--esp-1); text-align: center;
@@ -299,13 +272,11 @@ html.alto-contraste {
 .card-categoria__icone .icone { width: 32px; height: 32px; }
 .card-categoria__nome { font-weight: 700; }
 
-/* ---------- 08 Resultados: ordenação ---------- */
 .linha-contagem { display: flex; justify-content: space-between; align-items: center; gap: var(--esp-2); flex-wrap: wrap; margin: var(--esp-3) 0; }
 .linha-contagem .contagem { margin: 0; }
 .ordenar { display: flex; align-items: center; gap: var(--esp-2); font-size: var(--texto-sm); font-weight: 600; }
 .campo--select { width: auto; min-height: var(--toque-min); padding: var(--esp-2) var(--esp-3); font-size: var(--texto-sm); }
 
-/* ---------- 19 Perfil ---------- */
 .perfil-cab { display: flex; align-items: center; gap: var(--esp-4); padding: var(--esp-3) 0; }
 .perfil-cab__nome { margin: 0; }
 .perfil-cab .meta { margin: 0; }
@@ -321,7 +292,6 @@ html.alto-contraste {
 .lista-links li a .icone { color: var(--cor-primaria); }
 #minhas-avaliacoes:focus { outline: none; }
 
-/* ---------- 20 Configurações ---------- */
 .sobre summary { min-height: var(--toque-min); display: flex; align-items: center; font-weight: 700; cursor: pointer; }
 .sobre p { margin-top: var(--esp-2); }
 .abas a { flex: 1 0 auto; justify-content: center; padding: 0 var(--esp-3); }
