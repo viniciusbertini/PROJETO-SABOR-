@@ -1,28 +1,49 @@
-# Saborê — React + Vite
+# Saborê — React + Vite ⚛️
 
-Migração de compatibilidade do protótipo acadêmico V1 para React 19.
+Nesta etapa do projeto, trabalhamos na adaptação do Saborê para React, utilizando o Vite como ferramenta de desenvolvimento.
 
-## Executar
-Instale Node.js 22 (ou versão compatível com Vite 6). Abra esta pasta no VS Code e execute:
+A proposta foi aproveitar o protótipo que já tínhamos desenvolvido anteriormente e adaptá-lo para uma nova estrutura, mantendo as funcionalidades e a navegação das 20 telas originais.
+
+## 🚀 Como executar o projeto
+
+Para rodar o projeto no computador, é necessário ter o **Node.js 22** ou uma versão compatível com o Vite 6 instalada.
+
+Depois, abra a pasta do projeto no VS Code e execute os seguintes comandos no terminal:
+
+**1. Instalar as dependências:**
 
 ```bash
 npm install
+```
+
+**2. Iniciar o projeto:**
+
+```bash
 npm run dev
 ```
-Abra o endereço apresentado no terminal (normalmente http://localhost:5173).
-Para gerar a versão de produção: `npm run build`. Para visualizá-la: `npm run preview`.
 
-## Estrutura
-- `src/App.jsx`: componentes App, Tela e TabBar; navegação e ciclo de vida React.
-- `src/main.jsx`: entrada do React.
-- `src/legado/screens`: todas as 20 telas originais (16 arquivos), convertidas em elementos React pelo adaptador.
-- `src/legado`: dados, armazenamento local, funções de interface e registro de rotas.
-- `src/css`: estilos originais.
-- `docs`: documentação acadêmica original.
+Após executar os comandos, o terminal apresentará um endereço local para acessar o aplicativo. Normalmente, será:
 
-## Escopo
-Esta é uma migração incremental, não uma reescrita integral em JSX: os templates e manipuladores DOM das telas originais foram preservados para manter o comportamento. React controla a montagem e navegação; html-react-parser converte os templates em elementos React. As interações internas ainda usam JavaScript original. Login, localização e demais dados simulados não constituem serviços reais. O arquivo `_modelo.js` é apenas referência e não é carregado.
+http://localhost:5173
 
-## Operador in e estrutura else
-- `src/App.jsx`, função TabBar: usa `"semAbas" in tela` para verificar se a propriedade existe e se seu valor é `true`; nesse caso retorna null. O `else` renderiza a navegação em React. O operador `in` não substitui o `if`: ele verifica a existência de uma propriedade.
-- `src/legado/screens/02-login.js`: se os campos são inválidos, exibe erros; senão, permite o login simulado.
+**Para gerar a versão de produção:**
+
+```bash
+npm run build
+```
+
+**Para visualizar a versão gerada:**
+
+```bash
+npm run preview
+```
+
+## 📁 Organização dos arquivos
+
+Nesta versão, os arquivos foram reorganizados para trabalhar com React, mantendo boa parte da estrutura que já existia no protótipo anterior.
+
+- `src/App.jsx`: responsável pela estrutura principal, navegação entre telas e barra de navegação.
+- `src/main.jsx`: arquivo que inicia a aplicação React.
+- `src/legado/screens/`: contém as 20 telas originais do projeto, organizadas em 16 arquivos.
+- `src/legado/`: reúne os dados, funções, armazenamento local e configuração das rotas.
+- `src/css/`: contém os estilos utilizados no protótipo
