@@ -1,7 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 15 — Favoritos
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/favoritos",
   numero: 15,
