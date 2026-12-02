@@ -1,9 +1,4 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 01 — Abertura (splash)
-   Sem troca automática de tela: a pessoa decide quando seguir
-   (WCAG 2.2.1 — sem limite de tempo).
-   ========================================================= */
 SABORE.router.tela({
   rota: "/splash",
   numero: 1,
