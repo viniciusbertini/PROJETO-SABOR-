@@ -1,13 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 08 — Resultados (lista + ordenação)
-   Mostra sempre: quantos resultados, filtros ativos (removíveis),
-   ordenação atual e atalho para o mapa.
 
-   Endereços aceitos (vindos da Home ou da Busca):
-   #/resultados?q=sushi   #/resultados?culinaria=japonesa   #/resultados?ordem=nota
-   Uma busca/categoria nova começa com os filtros limpos.
-   ========================================================= */
 SABORE.router.tela({
   rota: "/resultados",
   numero: 8,
@@ -17,7 +9,7 @@ SABORE.router.tela({
   render(params, query) {
     const ui = SABORE.ui, est = SABORE.estado;
 
-    // Aplica o que veio no endereço e limpa a URL (Voltar não refaz a busca)
+
     if (query.q || query.culinaria || query.ordem) {
       if (query.q || query.culinaria) {
         est.set("filtros", query.q ? { texto: query.q } : { culinarias: [query.culinaria] });
@@ -32,7 +24,7 @@ SABORE.router.tela({
     const nOrdem = SABORE.ORDENS.find(o => o.valor === ordem).rotulo;
     const nFiltros = SABORE.dados.contarFiltros(f);
 
-    // Chips dos filtros ativos, cada um com botão de remover
+
     const ativos = [];
     if (f.texto) ativos.push(["texto", `"${ui.esc(f.texto)}"`]);
     (f.culinarias || []).forEach(c => ativos.push(["culinaria:" + c, SABORE.dados.culinaria(c).nome]));
