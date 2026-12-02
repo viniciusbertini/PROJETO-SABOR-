@@ -1,9 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 19 — Perfil
-   Dados da conta de teste, números do uso, preferências
-   gastronômicas e atalhos (favoritos, avaliações, configurações).
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/perfil",
   numero: 19,
@@ -72,7 +68,6 @@ SABORE.router.tela({
       e.submitter.textContent = "✓ Preferências salvas";
       SABORE.router.anunciar("Preferências salvas");
     });
-    // link interno sem trocar de tela (o # mudaria a rota)
     raiz.querySelector("#ir-avaliacoes").addEventListener("click", e => {
       e.preventDefault();
       const alvo = raiz.querySelector("#minhas-avaliacoes");
