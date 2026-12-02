@@ -1,6 +1,4 @@
-/* =========================================================
-   Saborê — Base: reset, tipografia, foco visível
-   ========================================================= */
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html { font-size: 100%; -webkit-text-size-adjust: 100%; }
@@ -28,21 +26,20 @@ button { cursor: pointer; }
 a { color: var(--cor-primaria); }
 ul { margin: 0; padding: 0; list-style: none; }
 
-/* Foco visível em TUDO que é interativo (WCAG 2.4.7) */
 :focus-visible {
   outline: 3px solid var(--cor-foco);
   outline-offset: 2px;
   border-radius: 4px;
 }
-main:focus { outline: none; } /* o <main> recebe foco ao trocar de tela, sem contorno */
+main:focus { outline: none; } 
 
-/* Texto só para leitores de tela */
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* Link "Pular para o conteúdo" — aparece ao navegar com Tab */
+
 .pular-link {
   position: absolute; left: var(--esp-2); top: -100px; z-index: 100;
   background: var(--cor-primaria-escura); color: #fff;
@@ -50,7 +47,7 @@ main:focus { outline: none; } /* o <main> recebe foco ao trocar de tela, sem con
 }
 .pular-link:focus { top: var(--esp-2); }
 
-/* Respeita quem prefere menos animação */
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
