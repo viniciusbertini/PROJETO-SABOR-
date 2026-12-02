@@ -9,7 +9,6 @@ SABORE.router.tela({
   render() {
     const ui = SABORE.ui, est = SABORE.estado;
     const ids = est.get("comparar");
-    // candidatos: favoritos + os que já estão na comparação
     const candidatos = [...new Set(est.get("favoritos").concat(ids))].map(SABORE.dados.porId).filter(Boolean);
     const escolhidos = ids.map(SABORE.dados.porId).filter(Boolean);
     const sn = v => v ? "✓ Sim" : "✕ Não";
