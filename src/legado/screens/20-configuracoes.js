@@ -1,10 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 20 — Configurações
-   Responsável: Integrante 3 (Acessibilidade)
-   Os interruptores valem na hora (sem botão Salvar).
-   "Limpar todos os dados" é para usar entre participantes do LAB.
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/configuracoes",
   numero: 20,
