@@ -1,8 +1,5 @@
 const SABORE = window.SABORE ||= {};
-/* =========================================================
-   Tela 05 — Categorias
-   Todas as culinárias, com quantos restaurantes cada uma tem.
-   ========================================================= */
+
 SABORE.router.tela({
   rota: "/categorias",
   numero: 5,
