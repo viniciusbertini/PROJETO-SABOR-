@@ -1,40 +1,30 @@
-/* =========================================================
-   Saborê — Design system (tokens)
-   Responsável: Integrante 3 (Acessibilidade)
-   Toda cor, fonte e espaçamento do app vem DAQUI.
-   Contrastes verificados para WCAG 2.1 AA (texto >= 4,5:1).
-   ========================================================= */
+
 :root {
-  /* Cores da marca (baseadas no mockup, escurecidas para contraste) */
-  --cor-primaria: #1a56b8;        /* botões, links — 6,4:1 no branco */
-  --cor-primaria-escura: #0f2f63; /* cabeçalhos, splash — 13:1 */
-  --cor-primaria-clara: #e8f0fc;  /* fundos de chips selecionados */
+  --cor-primaria: #1a56b8;        
+  --cor-primaria-escura: #0f2f63; 
+  --cor-primaria-clara: #e8f0fc; 
   --cor-primaria-media: #c9d9f3;
 
-  /* Neutros */
-  --cor-texto: #1a1f2b;           /* 16:1 */
-  --cor-texto-suave: #4a5568;     /* 7,5:1 — nunca usar cinza mais claro em texto */
-  --cor-borda: #8a96a8;           /* 3:1 — bordas de campos e chips */
-  --cor-divisoria: #e2e8f0;       /* só decorativo */
+  --cor-texto: #1a1f2b;           
+  --cor-texto-suave: #4a5568;    
+  --cor-borda: #8a96a8;           
+  --cor-divisoria: #e2e8f0;      
   --cor-fundo: #f6f8fb;
   --cor-superficie: #ffffff;
 
-  /* Estados */
-  --cor-estrela: #a14a00;         /* 5,6:1 — amarelo puro reprova no branco */
-  --cor-sucesso: #1e7a3c;         /* "Aberto agora" */
-  --cor-erro: #b42318;            /* "Fechado" / erros */
-  --cor-foco: #c2410c;            /* contorno de foco — 5:1 */
+  --cor-estrela: #a14a00;       
+  --cor-sucesso: #1e7a3c;        
+  --cor-erro: #b42318;           
+  --cor-foco: #c2410c;  
 
-  /* Tipografia (mínimo 16 px no corpo, 13 px em legendas) */
   --fonte: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --texto-xs: 0.8125rem;  /* 13 px */
-  --texto-sm: 0.875rem;   /* 14 px */
-  --texto-md: 1rem;       /* 16 px */
-  --texto-lg: 1.25rem;    /* 20 px */
-  --texto-xl: 1.5rem;     /* 24 px */
-  --texto-2xl: 2rem;      /* 32 px */
+  --texto-xs: 0.8125rem;  
+  --texto-sm: 0.875rem;  
+  --texto-md: 1rem;      
+  --texto-lg: 1.25rem;   
+  --texto-xl: 1.5rem;   
+  --texto-2xl: 2rem;  
 
-  /* Espaçamentos (múltiplos de 4) */
   --esp-1: 4px;
   --esp-2: 8px;
   --esp-3: 12px;
@@ -42,15 +32,13 @@
   --esp-5: 24px;
   --esp-6: 32px;
 
-  /* Formas */
   --raio-sm: 8px;
   --raio-md: 12px;
   --raio-lg: 20px;
   --raio-pill: 999px;
   --sombra: 0 2px 8px rgba(15, 47, 99, 0.08);
 
-  /* Acessibilidade */
-  --toque-min: 44px;              /* área mínima de toque */
-  --largura-app: 480px;           /* coluna do app no desktop */
+  --toque-min: 44px;        
+  --largura-app: 480px;       
   --altura-tabbar: 64px;
 }
